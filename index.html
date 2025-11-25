@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+        * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.container {
+  display: grid;
+  grid-template-areas:
+    "header header"
+    "sidebar main"
+    "footer footer";
+  grid-template-columns: 1fr 3fr;
+  gap: 10px;
+  padding: 20px;
+}
+
+.box {
+  background: #757373;
+  padding: 20px;
+  border-radius: 5px;
+  font-weight: 600;
+}
+
+ 
+.header { grid-area: header; }
+.sidebar { grid-area: sidebar; }
+.main { grid-area: main; }
+.footer { grid-area: footer; }
+
+ 
+.main-content-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;  
+  gap: 10px;
+}
+
+.sub-content {
+  background: #f2f2f2;
+  padding: 15px;
+  border-radius: 5px;
+}
+
+ 
+@media(max-width: 768px) {
+  .container {
+    grid-template-areas:
+      "header"
+      "sidebar"
+      "main"
+      "footer";
+    grid-template-columns: 1fr;
+  }
+}
+    </style>
+
+<div class="container">
+
+  <div class="header box">
+    <center>Header</center>
+  </div>
+
+  <div class="sidebar box">
+    <center>Sidebar</center>
+  </div>
+
+  <div class="main box">
+    <center>Main Content</center>
+    <br><br>
+
+    <div class="main-content-grid">
+      <center><div class="sub-content">Sub Content 1</div></center>
+      <center><div class="sub-content">Sub Content 2</div></center>
+    </div>
+  </div>
+
+  <div class="footer box">
+    <center>Footer</center>
+  </div>
+
+</div>
+</body>
+</html>
